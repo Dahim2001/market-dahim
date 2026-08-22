@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Native Sell — hyper-local marketplace for France">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/style.css">
+<title>Native Sell — Hyper-Local Marketplace</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">N</span><div><b>Native Sell</b><small>Local shopping, closer to you</small></div></div>
+  <div class="location">📍 <select id="zone"><option>Toulouse • Centre</option><option>Toulouse • Capitole</option><option>Toulouse • Saint-Cyprien</option></select></div>
+  <nav><a href="#shops">Shops</a><a href="#products">Products</a><a href="#vendors">Vendors</a><button onclick="openCart()">🛒 Cart <span id="count">0</span></button></nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="pill">🇫🇷 Toulouse launch</span>
+    <h1>Your local marketplace.<br><em>One cart. Local vendors.</em></h1>
+    <p>Discover products from trusted shops in your selected city and zone.</p>
+    <div class="search"><input id="search" placeholder="Search products, EAN or shops..." oninput="renderProducts()"><button onclick="renderProducts()">Search</button></div>
+  </div>
+  <div class="hero-card"><div class="hero-icon">🛍️</div><h3>Local & simple</h3><p>Multiple vendors from the same zone can be checked out together.</p></div>
+</section>
+
+<main>
+<section id="products"><div class="section-head"><div><span class="eyebrow">Marketplace</span><h2>Popular products</h2></div><div class="filters"><button class="active" onclick="filterCat('all',this)">All</button><button onclick="filterCat('Grocery',this)">Grocery</button><button onclick="filterCat('Asian',this)">Asian</button><button onclick="filterCat('Household',this)">Household</button></div></div><div id="productGrid" class="grid"></div></section>
+
+<section id="shops" class="vendors"><div class="section-head"><div><span class="eyebrow">Local stores</span><h2>Featured vendors</h2></div></div><div class="vendor-grid" id="vendorGrid"></div></section>
+
+<section id="vendors" class="split"><div><span class="eyebrow">For vendors</span><h2>Sell locally with Native Sell</h2><p>Manage your own price, stock, availability and fulfilment while Native Sell controls the master catalog.</p><button class="primary" onclick="showVendor()">Open Vendor Dashboard</button></div><div class="stats"><div><b>1</b><span>Master catalog</span></div><div><b>3</b><span>Vendors in one cart</span></div><div><b>14d</b><span>Settlement cycle</span></div></div></section>
+</main>
+
+<div id="cartModal" class="modal"><div class="modal-box"><button class="close" onclick="closeCart()">×</button><h2>Your cart</h2><div id="cartItems"></div><div class="cart-total"><span>Total</span><b id="total">€0.00</b></div><div class="checkout"><button onclick="checkout('delivery')">Home Delivery</button><button onclick="checkout('pickup')">Store Pickup</button></div></div></div>
+
+<div id="vendorModal" class="modal"><div class="modal-box wide"><button class="close" onclick="closeVendor()">×</button><div class="dashboard-head"><div><span class="eyebrow">Vendor</span><h2>Vendor Dashboard</h2></div><span class="status">● Online</span></div><div class="dash-grid"><div class="dash-card"><b>€4,820</b><span>Monthly sales</span></div><div class="dash-card"><b>38</b><span>Orders</span></div><div class="dash-card"><b>126</b><span>Products</span></div><div class="dash-card"><b>4.8 ★</b><span>Rating</span></div></div><h3>Product management</h3><table><tr><th>Master Product</th><th>Price</th><th>Stock</th><th>Status</th></tr><tr><td>Basmati Rice 5kg</td><td>€14.90</td><td>24</td><td>Available</td></tr><tr><td>Green Tea 100 bags</td><td>€6.50</td><td>12</td><td>Available</td></tr><tr><td>Chili Sauce</td><td>€3.90</td><td>0</td><td>Out of stock</td></tr></table></div></div>
+
+<footer><b>Native Sell</b><span>© 2026 • Hyper-local marketplace for France</span><span>Français · English · বাংলা</span></footer>
+<script src="assets/app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+</body></html>
